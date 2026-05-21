@@ -11,5 +11,11 @@
     <dt>Updated</dt>
     <dd><time datetime="{{ memo.updated_at.isoformat() }}">{{ memo.updated_at.strftime("%Y-%m-%d %H:%M:%S") }}</time></dd>
   </dl>
-  <p><a href="/memos">Back to list</a></p>
+  <p>
+    <a href="/memos/{{ memo.id }}/edit">Edit</a>
+    <form method="post" action="/memos/{{ memo.id }}/delete" style="display: inline">
+      <button type="submit">Delete</button>
+    </form>
+    <a href="/memos">Back to list</a>
+  </p>
 {% endblock %}

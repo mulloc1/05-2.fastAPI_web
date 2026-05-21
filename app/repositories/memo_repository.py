@@ -20,3 +20,14 @@ def create(db: Session, data: MemoCreate) -> Memo:
     db.commit()
     db.refresh(memo)
     return memo
+
+
+def update(db: Session, memo: Memo) -> Memo:
+    db.commit()
+    db.refresh(memo)
+    return memo
+
+
+def delete(db: Session, memo: Memo) -> None:
+    db.delete(memo)
+    db.commit()

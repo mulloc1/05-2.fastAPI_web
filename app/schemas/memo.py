@@ -1,7 +1,7 @@
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
-class MemoCreate(BaseModel):
+class _MemoBase(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
 
     title: str = Field(min_length=1, max_length=120)
@@ -14,3 +14,11 @@ class MemoCreate(BaseModel):
         if not stripped:
             raise ValueError("must not be empty")
         return stripped
+
+
+class MemoCreate(_MemoBase):
+    pass
+
+
+class MemoUpdate(_MemoBase):
+    pass
