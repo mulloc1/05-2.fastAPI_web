@@ -2,6 +2,7 @@ from sqlalchemy.orm import Session
 
 from app.models.memo import Memo
 from app.repositories import memo_repository
+from app.schemas.memo import MemoCreate
 from app.services.exceptions import NotFound
 
 
@@ -14,3 +15,7 @@ def get(db: Session, memo_id: int) -> Memo:
     if memo is None:
         raise NotFound("memo", memo_id)
     return memo
+
+
+def create(db: Session, payload: MemoCreate) -> Memo:
+    return memo_repository.create(db, payload)
