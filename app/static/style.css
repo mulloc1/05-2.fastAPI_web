@@ -1,0 +1,110 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin: 0;
+  color: #1a1a1a;
+  background: #fafafa;
+}
+
+header,
+main,
+footer {
+  max-inline-size: 720px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+header {
+  padding-block: 1rem 0.5rem;
+  border-bottom: 1px solid #ddd;
+}
+
+main {
+  padding-block: 1.5rem;
+}
+
+footer {
+  padding-block: 2rem 1rem;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+nav a {
+  margin-inline-end: 0.5rem;
+}
+
+h1 {
+  font-size: 1.5rem;
+  margin-block: 0 1rem;
+}
+
+input[type="text"],
+textarea {
+  width: 100%;
+  max-inline-size: 40rem;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font: inherit;
+}
+
+textarea {
+  min-block-size: 8rem;
+}
+
+button {
+  padding: 0.45rem 1rem;
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid #888;
+  border-radius: 4px;
+  background: #fff;
+}
+
+button:hover {
+  background: #f0f0f0;
+}
+
+.error {
+  color: #b00020;
+  font-weight: 600;
+}
+
+pre {
+  white-space: pre-wrap;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  padding: 1rem;
+  border-radius: 4px;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem 1rem;
+}
+
+dt {
+  font-weight: 600;
+}
+
+ul {
+  padding-inline-start: 1.25rem;
+}
+
+li {
+  margin-block-end: 0.5rem;
+}
+
+time {
+  color: #666;
+  font-size: 0.9rem;
+  margin-inline-start: 0.5rem;
+}
