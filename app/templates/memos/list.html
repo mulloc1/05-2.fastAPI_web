@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}All memos — Memo App{% endblock %}
+
+{% block content %}
+  <h1>All memos</h1>
+  {% if memos %}
+    <ul>
+      {% for memo in memos %}
+        <li>
+          <a href="/memos/{{ memo.id }}">{{ memo.title }}</a>
+          <time datetime="{{ memo.created_at.isoformat() }}">
+            {{ memo.created_at.strftime("%Y-%m-%d %H:%M") }}
+          </time>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No memos yet — write one</p>
+    <p><a href="/memos/new">Write a memo</a></p>
+  {% endif %}
+{% endblock %}

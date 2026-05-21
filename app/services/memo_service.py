@@ -1,0 +1,16 @@
+from sqlalchemy.orm import Session
+
+from app.models.memo import Memo
+from app.repositories import memo_repository
+from app.services.exceptions import NotFound
+
+
+def list_all(db: Session) -> list[Memo]:
+    return memo_repository.list_all(db)
+
+
+def get(db: Session, memo_id: int) -> Memo:
+    memo = memo_repository.get(db, memo_id)
+    if memo is None:
+        raise NotFound("memo", memo_id)
+    return memo
